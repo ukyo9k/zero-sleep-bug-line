@@ -3,12 +3,14 @@
 import os
 
 LINE = (
-    "Sleep app says I got zero sleep last night "
-    "because I took the tracker off to sleep better"
+    "Bug: tracker logged 0h sleep; I left it charging "
+    "so it would wake up fully rested"
 )
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 200:
+        raise ValueError(f"entry must be 1-200 chars, got {len(LINE)}")
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as f:
